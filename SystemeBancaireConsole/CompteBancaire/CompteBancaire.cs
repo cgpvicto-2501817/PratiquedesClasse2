@@ -1,14 +1,17 @@
-﻿namespace SystemeBancaire
+﻿namespace CompteBancaire
 {
     public class CompteBancaire
     {
-        public string numeroCompte { get; set; }
-        public decimal solde { get; set; }
+        private string _numeroCompte;
+        private decimal _solde;
 
         public CompteBancaire(string numeroCompte, decimal solde)
         {
-            this.numeroCompte = numeroCompte;
-            this.solde = solde;
+            NumeroCompte = numeroCompte;
+            Solde = solde;
         }
+
+        public string NumeroCompte { get => _numeroCompte; set => _numeroCompte = value; }
+        public decimal Solde { get => _solde; set => _solde = value; }
     }
 }

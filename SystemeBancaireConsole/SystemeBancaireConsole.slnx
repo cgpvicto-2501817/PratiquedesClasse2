@@ -1,3 +1,6 @@
 <Solution>
+  <Project Path="Banque/Banque.csproj" />
+  <Project Path="Client/Client.csproj" />
+  <Project Path="CompteBancaire/CompteBancaire.csproj" />
   <Project Path="SystemeBancaire/SystemeBancaire.csproj" />
 </Solution>

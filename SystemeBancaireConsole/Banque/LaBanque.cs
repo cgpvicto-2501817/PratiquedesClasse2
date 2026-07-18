@@ -1,19 +1,53 @@
-﻿namespace SystemeBancaire
+﻿namespace Banque
 {
+    /// <summary>
+    /// 
+    /// </summary>
     public class LaBanque
     {
-        public string nomBanque { get; set; }
-        public List<Client> clients { get; set; }
+        private string _nomBanque;
+        private List<Client> _clients;
 
-        public LaBanque(string nomBanque)
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="nomBanque"></param>
+        /// <param name="clients"></param>
+        public LaBanque(string nomBanque, List<Client> clients)
         {
-            this.nomBanque = nomBanque;
-            this.clients = new List<Client>();
+            NomBanque = nomBanque;
+            Clients = clients;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="client"></param>
         public void AjouterClient(Client client)
         {
-            clients.Add(client);
+            _clients.Add(client);
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public string NomBanque 
+        { 
+            get => _nomBanque;
+           private set
+            { 
+             _nomBanque = value;
+            }
+        }
+        public List<Client> Clients 
+        { 
+            get => _clients;
+           private set
+            { 
+             _clients = value;
+            }
+        }
+
+       
     }
 }
