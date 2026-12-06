@@ -10,7 +10,7 @@
 | 5 | Idées nouvelles (optionnel) | Nouvelles stratégies dans `strategies.py` | **Fixées avant** de voir l'échantillon test | Conditionnel |
 | 6 | Optimiseur « faible partage » (niveau C) | `docs/05-faible-partage.md`, `popularite.py`, `generer.py` | Validation hors échantillon | **Fait** : ≈ +5 cents par ligne, rien de prouvé pour le gros lot |
 | 7 | Test de qualité du générateur (niveau B) | Batterie de tests sur les tirages (séquences de bits, etc.) | Rapport, sans prétention d'exploitation | Optionnel |
-| 8 | Conclusion | Rapport final avec décision go / no-go | Critères d'arrêt de `docs/01` appliqués | À faire |
+| 8 | Conclusion | `docs/06-rapport-final.md` | Critères d'arrêt de `docs/01` appliqués | **Fait** : arrêt pour la prédiction |
 
 ## Règles de discipline (anti auto-illusion)
 1. **Découpage temporel strict** : les 70 % anciens servent à concevoir, les 30 % récents ne servent qu'**une fois**, à la fin.
@@ -27,4 +27,4 @@
 Étapes 1–4 : de 1 à 2 journées. Étape 3 est la plus informative. Étapes 5–7 : selon l'intérêt, après la conclusion de l'étape 4.
 
 ## Prochaine action immédiate
-Étape 8 : rapport final et décision go / no-go. Étapes 6 et 7 optionnelles.
+Aucune action obligatoire. Restent ouvertes : étape 2 (vérifier les références) et étape 7 (optionnelle).

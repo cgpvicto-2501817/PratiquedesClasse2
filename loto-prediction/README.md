@@ -20,7 +20,9 @@ python3 -m loto.cli --simulate 3000            # contrôle négatif : loterie ho
 python3 -m loto.cli --simulate-biased 3000     # contrôle positif : loterie truquée
 python3 -m loto.cli --csv data/tirages.csv     # vrais tirages (format dans src/loto/data.py)
 ```
-Aucune dépendance externe (Python 3 standard).
+Aucune dépendance externe (Python 3 standard), sauf `loto.simuler` qui demande numpy.
+
+**Conclusion du projet : `docs/06-rapport-final.md`** — arrêt pour la prédiction, aucun signal dans 1 870 tirages.
 
 ## Ce que le banc d'essai a déjà montré (données simulées)
 | Scénario | Résultat |
