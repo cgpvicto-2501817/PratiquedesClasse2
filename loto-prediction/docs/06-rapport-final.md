@@ -44,7 +44,7 @@ Les outils de mesure ont été validés sur des loteries truquées simulées : u
 ## Limites de cette étude
 - **Source des données non officielle** (LotteryExtreme, recoupée sur 201 tirages avec LotteryGuru). Aucun export officiel gratuit n'a été trouvé.
 - **Rien avant 2009**, alors que le jeu existe depuis 1982.
-- **Numéro complémentaire** non testé.
+- **Numéro complémentaire** testé à l'étape 7 seulement pour l'uniformité (rien d'anormal).
 - **Date du passage à un générateur aléatoire (2019-05-14)** confirmée par Wikipédia et un article de presse de 2019, sans déclaration officielle trouvée.
 - **Puissance mesurée pour deux formes de biais seulement** (fréquence inégale, mémoire d'un tirage au suivant). Un défaut d'une autre nature pourrait échapper aux tests.
 - **Modèle de popularité** : 197 tirages, popularité par numéro et non par motif ; 4 tirages de la période illisibles.
@@ -59,12 +59,12 @@ Les outils de mesure ont été validés sur des loteries truquées simulées : u
 | 4 | Évaluation des stratégies | Fait |
 | 5 | Stratégies nouvelles | Non fait : sans objet, aucun signal à exploiter |
 | 6 | Optimiseur « faible partage » | Fait |
-| 7 | Tests de qualité du générateur (type NIST) | Non fait (optionnel) |
+| 7 | Tests de qualité du générateur (type NIST) | Fait après ce rapport (`docs/08`) : aucun défaut établi ; une anomalie sur 45 tests, non reproduite sur le Lotto Max |
 | 8 | Rapport final | Fait (ce document) |
 
 ## Recommandations
 1. **Ne pas investir davantage dans la prédiction.** Aucun résultat ne le justifie.
-2. Si le projet continue, il ne reste que l'**étape 7**, par curiosité.
+2. Toutes les étapes sont traitées. Suite facultative : refaire dans un an le test « même date du calendrier » (`docs/08`).
 3. Pour jouer quand même : budget fixe, considéré comme un divertissement ; les lignes du générateur ne coûtent rien de plus et paient un peu mieux au 4/6 et au 5/6.
 4. Réestimer la popularité des numéros avec des tirages récents avant de réutiliser le générateur dans plusieurs mois.
 

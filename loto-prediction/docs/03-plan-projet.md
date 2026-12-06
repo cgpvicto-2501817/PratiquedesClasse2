@@ -9,7 +9,7 @@
 | 4 | Évaluer les stratégies existantes | Tableau walk-forward des 5 stratégies actuelles | p corrigé de Bonferroni | **Fait** : aucune ne bat le hasard (voir README) |
 | 5 | Idées nouvelles (optionnel) | Nouvelles stratégies dans `strategies.py` | **Fixées avant** de voir l'échantillon test | Conditionnel |
 | 6 | Optimiseur « faible partage » (niveau C) | `docs/05-faible-partage.md`, `popularite.py`, `generer.py` | Validation hors échantillon | **Fait** : ≈ +5 cents par ligne, rien de prouvé pour le gros lot |
-| 7 | Test de qualité du générateur (niveau B) | Batterie de tests sur les tirages (séquences de bits, etc.) | Rapport, sans prétention d'exploitation | Optionnel |
+| 7 | Tests de qualité du générateur (niveau B) | `docs/08-tests-generateur.md`, `docs/07` (pré-enregistrement), `generateur.py` | 45 tests + 1 réplication | **Fait** : aucun défaut établi ; une anomalie non reproduite |
 | 8 | Conclusion | `docs/06-rapport-final.md` | Critères d'arrêt de `docs/01` appliqués | **Fait** : arrêt pour la prédiction |
 
 ## Règles de discipline (anti auto-illusion)
@@ -27,4 +27,4 @@
 Étapes 1–4 : de 1 à 2 journées. Étape 3 est la plus informative. Étapes 5–7 : selon l'intérêt, après la conclusion de l'étape 4.
 
 ## Prochaine action immédiate
-Aucune action obligatoire. Reste ouverte : étape 7 (optionnelle).
+Toutes les étapes sont traitées. Suite facultative : refaire le test « même date » dans un an (`docs/08`).

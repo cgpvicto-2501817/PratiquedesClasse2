@@ -15,12 +15,12 @@ Il fournit :
 ```bash
 cd loto-prediction
 export PYTHONPATH=src
-python3 -m unittest discover -s tests          # 11 tests
+python3 -m unittest discover -s tests          # 14 tests
 python3 -m loto.cli --simulate 3000            # contrôle négatif : loterie honnête
 python3 -m loto.cli --simulate-biased 3000     # contrôle positif : loterie truquée
 python3 -m loto.cli --csv data/tirages.csv     # vrais tirages (format dans src/loto/data.py)
 ```
-Aucune dépendance externe (Python 3 standard), sauf `loto.simuler` qui demande numpy.
+Aucune dépendance externe (Python 3 standard), sauf `loto.simuler` et `loto.generateur` qui demandent numpy.
 
 **Conclusion du projet : `docs/06-rapport-final.md`** — arrêt pour la prédiction, aucun signal dans 1 870 tirages.
 
@@ -46,6 +46,7 @@ Le contrôle positif prouve que l'outil **sait** voir un signal quand il existe.
 | Avant / depuis 2019-05-14 | khi carré p = 0,92 / 0,98 → aucun biais détectable dans l'une ou l'autre période |
 | Indépendance entre tirages (21 tests, `docs/04`) | aucun ne passe le seuil après correction (plus petit p corrigé : 0,10) |
 
+| Qualité du générateur (45 tests, `docs/08`) | aucun défaut établi ; une anomalie (p corrigé 0,03) non reproduite sur le Lotto Max (p = 0,19) |
 | Popularité des numéros (`docs/05`) | prédit le montant des lots 4/6 et 5/6 (106 $ contre 63 $ au 4/6), pas les numéros gagnants |
 
 Lecture : **aucun signal prédictif** n'apparaît. C'est le résultat attendu pour une loterie honnête.
