@@ -4,7 +4,7 @@
 |---|---|---|---|---|
 | 0 | Banc d'essai et contrôles | `src/loto/`, 5 tests | Contrôle négatif silencieux, positif détecté | **Fait** |
 | 1 | Collecter les vrais tirages | `data/tirages.csv` (1 870 tirages, 2009–2026) | Format validé, recoupement 2 sources | **Fait** (source tierce, pas officielle) |
-| 2 | Recherche documentaire | `docs/02` vérifié, références exactes, liens | Chaque affirmation liée à une source | À faire |
+| 2 | Recherche documentaire | `docs/02` vérifié, références et liens | Chaque affirmation liée à une source | **Fait** sur résumés et notices (textes intégraux non lus) ; 4 points non vérifiés |
 | 3 | Tests d'indépendance sur données réelles | `docs/04-tests-independance.md`, `src/loto/independence.py` | 21 tests, p Monte-Carlo, Bonferroni | **Fait** : aucune dépendance détectée |
 | 4 | Évaluer les stratégies existantes | Tableau walk-forward des 5 stratégies actuelles | p corrigé de Bonferroni | **Fait** : aucune ne bat le hasard (voir README) |
 | 5 | Idées nouvelles (optionnel) | Nouvelles stratégies dans `strategies.py` | **Fixées avant** de voir l'échantillon test | Conditionnel |
@@ -27,4 +27,4 @@
 Étapes 1–4 : de 1 à 2 journées. Étape 3 est la plus informative. Étapes 5–7 : selon l'intérêt, après la conclusion de l'étape 4.
 
 ## Prochaine action immédiate
-Aucune action obligatoire. Restent ouvertes : étape 2 (vérifier les références) et étape 7 (optionnelle).
+Aucune action obligatoire. Reste ouverte : étape 7 (optionnelle).

@@ -45,7 +45,7 @@ Les outils de mesure ont été validés sur des loteries truquées simulées : u
 - **Source des données non officielle** (LotteryExtreme, recoupée sur 201 tirages avec LotteryGuru). Aucun export officiel gratuit n'a été trouvé.
 - **Rien avant 2009**, alors que le jeu existe depuis 1982.
 - **Numéro complémentaire** non testé.
-- **Date du passage à un générateur aléatoire (2019-05-14)** tirée d'un résultat de recherche, non confirmée auprès d'une source officielle.
+- **Date du passage à un générateur aléatoire (2019-05-14)** confirmée par Wikipédia et un article de presse de 2019, sans déclaration officielle trouvée.
 - **Puissance mesurée pour deux formes de biais seulement** (fréquence inégale, mémoire d'un tirage au suivant). Un défaut d'une autre nature pourrait échapper aux tests.
 - **Modèle de popularité** : 197 tirages, popularité par numéro et non par motif ; 4 tirages de la période illisibles.
 
@@ -54,7 +54,7 @@ Les outils de mesure ont été validés sur des loteries truquées simulées : u
 |---|---|---|
 | 0 | Banc d'essai et contrôles | Fait |
 | 1 | Collecte des tirages | Fait (source tierce) |
-| 2 | Vérification des références de `docs/02` | **Non fait** : l'état de l'art reste écrit de mémoire |
+| 2 | Vérification des références de `docs/02` | Fait après ce rapport, sur résumés et notices ; 4 points non vérifiés |
 | 3 | Tests d'indépendance | Fait |
 | 4 | Évaluation des stratégies | Fait |
 | 5 | Stratégies nouvelles | Non fait : sans objet, aucun signal à exploiter |
@@ -64,7 +64,7 @@ Les outils de mesure ont été validés sur des loteries truquées simulées : u
 
 ## Recommandations
 1. **Ne pas investir davantage dans la prédiction.** Aucun résultat ne le justifie.
-2. Si le projet continue, la seule suite utile est l'**étape 2** (sources exactes pour l'état de l'art) et, par curiosité, l'**étape 7**.
+2. Si le projet continue, il ne reste que l'**étape 7**, par curiosité.
 3. Pour jouer quand même : budget fixe, considéré comme un divertissement ; les lignes du générateur ne coûtent rien de plus et paient un peu mieux au 4/6 et au 5/6.
 4. Réestimer la popularité des numéros avec des tirages récents avant de réutiliser le générateur dans plusieurs mois.
 

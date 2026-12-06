@@ -19,10 +19,10 @@
 4. **Apprentissage automatique** : un réseau de neurones entraîné sur du bruit apprend… du bruit. Si l'entropie de la cible est maximale, aucun modèle ne peut dépasser le hasard en espérance.
 
 ## Pourquoi B est le seul angle « technique » sérieux
-Cas connus dans la littérature et la presse (**à vérifier, voir le plan, étape 2**) :
+Cas connus (références vérifiées dans `docs/02-etat-de-lart.md`) :
 - Générateurs pseudo-aléatoires prévisibles (graine faible) ; un employé d'une association de loteries américaines a été condamné pour avoir truqué un tel générateur (affaire Tipton, années 2010).
 - Jeux à gratter dont la conception laissait fuiter l'information (cas Srivastava, Ontario, 2003).
-- Équipements physiques biaisés : cas surtout documentés en casino (roulettes), aucun cas public crédible pour le 6/49.
+- Équipements physiques biaisés (roulettes de casino) : **non vérifié** ; aucun cas public trouvé pour le 6/49.
 Ces cas ont tous été **corrigés** une fois connus, et exploiter un défaut non public relève de l'**illégal** s'il suppose un accès interne. Le Lotto 6/49 canadien utilise des tirages physiques audités : aucun défaut public n'est connu à notre connaissance.
 
 ## Pourquoi C est faisable (mais pas « prédictif »)
