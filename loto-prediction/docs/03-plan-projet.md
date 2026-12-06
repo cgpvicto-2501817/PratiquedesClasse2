@@ -5,7 +5,7 @@
 | 0 | Banc d'essai et contrôles | `src/loto/`, 5 tests | Contrôle négatif silencieux, positif détecté | **Fait** |
 | 1 | Collecter les vrais tirages | `data/tirages.csv` (1 870 tirages, 2009–2026) | Format validé, recoupement 2 sources | **Fait** (source tierce, pas officielle) |
 | 2 | Recherche documentaire | `docs/02` vérifié, références exactes, liens | Chaque affirmation liée à une source | À faire |
-| 3 | Test de l'hypothèse nulle sur données réelles | Rapport : khi carré, autocorrélation, runs test, paires | Verdict chiffré sur l'aléa | À faire |
+| 3 | Tests d'indépendance sur données réelles | `docs/04-tests-independance.md`, `src/loto/independence.py` | 21 tests, p Monte-Carlo, Bonferroni | **Fait** : aucune dépendance détectée |
 | 4 | Évaluer les stratégies existantes | Tableau walk-forward des 5 stratégies actuelles | p corrigé de Bonferroni | **Fait** : aucune ne bat le hasard (voir README) |
 | 5 | Idées nouvelles (optionnel) | Nouvelles stratégies dans `strategies.py` | **Fixées avant** de voir l'échantillon test | Conditionnel |
 | 6 | Optimiseur « faible partage » (niveau C) | Générateur + modèle de popularité des combinaisons | Données ou hypothèses explicites sur la popularité | Optionnel |
@@ -27,4 +27,4 @@
 Étapes 1–4 : de 1 à 2 journées. Étape 3 est la plus informative. Étapes 5–7 : selon l'intérêt, après la conclusion de l'étape 4.
 
 ## Prochaine action immédiate
-Étape 3 : tests d'indépendance entre tirages consécutifs (runs test, autocorrélation, paires), puis décision go / no-go (étape 8).
+Étape 8 : rapport final et décision go / no-go. Étapes 6 et 7 optionnelles.

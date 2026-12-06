@@ -11,15 +11,16 @@ POOL = 49
 PICK = 6
 
 
-def load_csv(path):
-    draws = []
+def load_csv(path, with_dates=False):
+    draws, dates = [], []
     with open(path, newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             nums = sorted(int(row[f"n{i}"]) for i in range(1, PICK + 1))
             if len(set(nums)) != PICK or not all(1 <= n <= POOL for n in nums):
                 raise ValueError(f"Tirage invalide: {row}")
             draws.append(nums)
-    return draws
+            dates.append(row["date"])
+    return (draws, dates) if with_dates else draws
 
 
 def simulate(n_draws, seed=None):
@@ -39,4 +40,19 @@ def simulate_biased(n_draws, seed=None, boost=1.5, favored=(7, 14, 21)):
         while len(chosen) < PICK:
             chosen.add(rng.choices(range(1, POOL + 1), weights)[0])
         draws.append(sorted(chosen))
+    return draws
+
+
+def simulate_sticky(n_draws, seed=None, boost=1.6):
+    """Loterie AVEC mémoire : les numéros du tirage précédent ont plus de chances de ressortir.
+    Contrôle positif des tests d'indépendance."""
+    rng = random.Random(seed)
+    prev, draws = set(), []
+    for _ in range(n_draws):
+        weights = [boost if n in prev else 1.0 for n in range(1, POOL + 1)]
+        chosen = set()
+        while len(chosen) < PICK:
+            chosen.add(rng.choices(range(1, POOL + 1), weights)[0])
+        draws.append(sorted(chosen))
+        prev = chosen
     return draws
