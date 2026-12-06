@@ -30,5 +30,17 @@ Aucune dépendance externe (Python 3 standard).
 
 Le contrôle positif prouve que l'outil **sait** voir un signal quand il existe. Son silence sur la loterie honnête a donc du poids.
 
-## Limite actuelle
-`data/` est vide : il manque les **vrais tirages historiques**. C'est l'étape 1 du plan.
+## Données réelles (étape 1 faite)
+`data/tirages.csv` : **1 870 tirages** du Lotto 6/49, du 2009-01-03 au 2026-12-02 (6 numéros + complémentaire).
+- Source : archives mensuelles de LotteryExtreme (**tierce, non officielle** ; aucun export officiel gratuit trouvé), récupérées par `src/loto/scrape.py`.
+- Contrôles : 935 mercredis + 935 samedis, aucun tirage manquant ni doublon ; 201 tirages (2025-2026) recoupés avec LotteryGuru, **0 différence**.
+- Limite : avant 2009, rien (la source ne remonte pas plus loin) ; le jeu existe depuis 1982.
+
+## Premier résultat sur les vrais tirages
+| Test | Résultat |
+|---|---|
+| Uniformité des 49 numéros (khi carré) | 41,7 pour 48 ddl, p = 0,73 → compatible avec le hasard |
+| 5 stratégies, walk-forward, p corrigé (Bonferroni) | aucune ne bat le hasard (p corrigé ≥ 0,97) |
+| Avant / depuis 2019-05-14 | khi carré p = 0,92 / 0,98 → aucun biais détectable dans l'une ou l'autre période |
+
+Lecture : **aucun signal prédictif** n'apparaît. C'est le résultat attendu pour une loterie honnête.
