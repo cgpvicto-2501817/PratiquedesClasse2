@@ -8,7 +8,7 @@
 | 3 | Tests d'indépendance sur données réelles | `docs/04-tests-independance.md`, `src/loto/independence.py` | 21 tests, p Monte-Carlo, Bonferroni | **Fait** : aucune dépendance détectée |
 | 4 | Évaluer les stratégies existantes | Tableau walk-forward des 5 stratégies actuelles | p corrigé de Bonferroni | **Fait** : aucune ne bat le hasard (voir README) |
 | 5 | Idées nouvelles (optionnel) | Nouvelles stratégies dans `strategies.py` | **Fixées avant** de voir l'échantillon test | Conditionnel |
-| 6 | Optimiseur « faible partage » (niveau C) | Générateur + modèle de popularité des combinaisons | Données ou hypothèses explicites sur la popularité | Optionnel |
+| 6 | Optimiseur « faible partage » (niveau C) | `docs/05-faible-partage.md`, `popularite.py`, `generer.py` | Validation hors échantillon | **Fait** : ≈ +5 cents par ligne, rien de prouvé pour le gros lot |
 | 7 | Test de qualité du générateur (niveau B) | Batterie de tests sur les tirages (séquences de bits, etc.) | Rapport, sans prétention d'exploitation | Optionnel |
 | 8 | Conclusion | Rapport final avec décision go / no-go | Critères d'arrêt de `docs/01` appliqués | À faire |
 
