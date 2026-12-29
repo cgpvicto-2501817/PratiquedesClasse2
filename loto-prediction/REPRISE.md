@@ -25,6 +25,16 @@ Tout est sur la branche `claude/lottery-strategy-analysis-angk52` du dépôt
 - Les lignes données avant le 2026-12-28 (13 au Lotto Max, 5 + 5 au 6/49) sont **à ne plus
   utiliser** : elles se recoupaient trop.
 
+## 2 bis. Ce qui a été joué (information fournie par l'utilisateur)
+- Lotto Max du 2026-12-29 : participations 1 à 4 de `lignes/2026-12-29-lotto-max.md`, soit
+  16 lignes pour 24 $, achetées le 2026-12-28 dans l'application ; Extra non joué.
+- Contrôle fait par l'IA sur la capture d'écran du billet : les 16 lignes sont identiques à celles
+  du fichier, et la date du tirage est la bonne. Le numéro de confirmation n'est pas recopié ici.
+- Ce billet : gros lot 1 chance sur 8 361 535 ; au moins un lot 56,7 % ; au moins 20 $ en argent
+  11,6 % ; plus d'argent gagné que misé 0,8 % ; 10 000 $ ou plus 1 chance sur 72 083
+  (`docs/09`, section 9).
+- À faire après le tirage : comparer le billet aux résultats officiels.
+
 ## 3. Ce qui reste à valider par une personne
 - Le nombre de participations et l'achat : décisions de l'utilisateur, aucun montant recommandé.
 - La saisie des numéros dans l'application (relire chaque ligne avant « Acheter »).
