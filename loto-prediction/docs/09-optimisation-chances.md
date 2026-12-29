@@ -280,3 +280,35 @@ Elle n'est utilisée que pour départager des numéros de popularité presque é
 - Presse sur les changements d'avril 2026 :
   <https://www.cp24.com/news/canada/2026/04/07/lotto-max-odds-are-about-to-change-in-canada/>,
   <https://globalnews.ca/news/11767341/lotto-max-2026-changes/>
+
+## 9. Conclusion chiffrée par objectif (Lotto Max du 29 décembre 2026)
+
+Ce document ne donne ni avis ni recommandation. Voici ce que donnent les calculs pour trois
+objectifs. Commande : `python -m loto.comparaison` (fonction `objectifs`). Seul le nombre de lignes
+change ces chances ; le choix des numéros ne les change pas.
+
+| Objectif | Par participation (6 $) | Avec 4 participations (24 $) | Avec 10 000 $ de mises | Mise pour 1 chance sur 100 |
+|---|---|---|---|---|
+| Au moins 10 000 $ | 1 sur 288 329 | 1 sur 72 083 | 1 sur 174 | 17 386 $ |
+| Au moins 1 M$ | 1 sur 1 760 323 | 1 sur 440 081 | 1 sur 1 057 | 106 124 $ |
+| Au moins 10 M$ (gros lot seulement) | 1 sur 33 446 140 | 1 sur 8 361 535 | 1 sur 20 076 | 2 006 768 $ |
+
+Formule : avec n lignes différentes, chance = 1 − (1 − n / 133 784 560)^k, où k est le nombre de
+combinaisons gagnantes par ligne : 1 pour le gros lot ; 19 pour 1 M$ ou plus (gros lot + 18
+Maxmillions) ; 116 pour 10 000 $ ou plus (on ajoute 90 Maxplus et les 7 combinaisons 6/7+C, dont
+le lot n'est jamais descendu sous 47 073 $ dans les 74 tirages observés).
+
+Autres jeux, pour « au moins 10 000 $ », par dollar misé : Lotto Max du 29 décembre 1 sur
+1,73 million ; Québec 49 (1 $ la ligne, 6/6 et 5/6+C) 1 sur 2,0 millions ; Québec Max 1 sur
+2,1 millions ; Lotto 6/49 du 30 décembre 1 sur 4,0 à 4,5 millions. Pour « au moins 10 M$ », seul
+le gros lot du Lotto Max compte ; la Boule d'or à 18 M$ donne environ 1 chance sur 130 millions
+par participation (hypothèses de la section 3).
+
+Ce qui revient le plus couramment : les petits lots (4/7, 3/7+C, 4/7+C, 5/7) rapportent 0,67 $ par
+participation de 6 $, plus une participation gratuite sur 7,0 (chiffres de la page officielle).
+Avec 10 000 $ de mises (1 666 participations), cela fait environ 1 100 $ en argent et environ
+240 participations gratuites ; le reste du retour moyen de 66 à 69 % vient de lots de tête très
+rares.
+
+À valider : 18 Maxmillions et 90 Maxplus (capture d'écran de l'application) ; les autres jeux de
+Loto-Québec (Extra, Grande Vie, Banco, gratteux) n'ont pas été analysés.

@@ -71,6 +71,33 @@ def lotto_649(boule_or, boules, mises):
                 retour=0.1833 + (5e6 * p_win(n / C49) + or_) / (3 * n), f=f, or_=or_)
 
 
+def objectifs(maxmillions, maxplus, budgets=(24, 10_000)):
+    """Lotto Max : ce qu'il faut pour atteindre un montant donné. Seul le nombre de lignes compte.
+    Combinaisons gagnantes par ligne : 1 pour le gros lot ; 1 + Maxmillions pour 1 M$ ou plus ;
+    on ajoute les Maxplus (100 000 $) et les 7 combinaisons 6/7+C pour 10 000 $ ou plus (le lot
+    6/7+C a toujours dépassé 10 000 $ dans les tirages observés)."""
+    with open("data/lottomax_lots.csv", newline="", encoding="utf-8") as f:
+        mini = min(float(r["lot6b"]) for r in csv.DictReader(f) if float(r["g6b"]) > 0)
+    cibles = [("au moins 10 000 $", 1 + maxmillions + maxplus + 7), ("au moins 1 M$", 1 + maxmillions),
+              ("au moins 10 M$ (gros lot)", 1)]
+    fr = lambda x: f"{x:,.0f}".replace(",", " ")
+    print(f"\nLotto Max, par objectif (plus petit lot 6/7+C observé : {fr(mini)} $)")
+    print(f"{'objectif':28}{'par participation':>20}" + "".join(f"{'avec ' + fr(b) + ' $':>20}" for b in budgets)
+          + f"{'mise pour 1 %':>18}{'mise pour 50 %':>18}")
+    for nom, k in cibles:
+        # n lignes différentes : P = 1 - (1 - n / C)^k (exact pour k tirages indépendants à 7 numéros,
+        # très bonne approximation quand les 7 combinaisons 6/7+C sont comptées)
+        chance = lambda n: 1 - (1 - n / C52) ** k
+        mise = lambda q: C52 * (1 - (1 - q) ** (1 / k)) / 4 * 6
+        cells = "".join(f"{'1 sur ' + fr(1 / chance((b // 6) * 4)):>20}" for b in budgets)
+        print(f"{nom:28}{'1 sur ' + fr(1 / chance(4)):>20}{cells}{fr(mise(0.01)) + ' $':>18}{fr(mise(0.5)) + ' $':>18}")
+    # petits lots (page officielle, par participation) : ce qui revient le plus couramment
+    argent = 20 / 72.2 + 20 / 72.2 + 53 / 1010 + 105 / 1684
+    print(f"Petits lots courants (4/7, 3/7+C, 4/7+C, 5/7) : {argent:.2f} $ par participation de 6 $, plus 1 participation gratuite sur 7,0.")
+    for b in budgets:
+        print(f"  avec {fr(b)} $ ({b // 6} participations) : environ {fr((b // 6) * argent)} $ en argent et {(b // 6) / 7.04:.0f} participations gratuites.")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gros-lot", type=float, default=90, help="gros lot du Lotto Max, en M$")
@@ -100,6 +127,7 @@ def main():
     print(f"\nHypothèses : Lotto Max {a.gros_lot:.0f} M$, {a.maxmillions} Maxmillions, {mp} Maxplus, {a.lignes_max} M de lignes vendues ;"
           f" 6/49 : Boule d'or {a.boule_or:.0f} M$ avec {a.boules} boules (lot espéré {jeux[2][1]['or_'] / 1e6:.2f} M$), {a.mises_649} M de participations.")
     print(f"6/7+C du Lotto Max à 100 000 $ ou plus : {jeux[0][1]['f']:.0%} des tirages observés ; 5/6+C du 6/49 : {jeux[2][1]['f']:.0%}.")
+    objectifs(a.maxmillions, mp)
 
 
 if __name__ == "__main__":
