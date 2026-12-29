@@ -40,13 +40,23 @@ def chi2_pvalue(stat, dof):
     return _gammainc_upper(dof / 2.0, stat / 2.0)
 
 
-def uniformity_test(draws):
-    """Khi carré : les 49 numéros sortent-ils à fréquence égale ?"""
+def uniformity(draws, pool, pick):
+    """Khi carré : les numéros sortent-ils à fréquence égale ?
+
+    Les numéros d'un même tirage sont tirés SANS remise, donc leurs effectifs sont négativement
+    corrélés : le khi carré de Pearson brut a pour espérance pool - pick (43 au 6/49) et non
+    pool - 1 (48). On le multiplie par (pool - 1) / (pool - pick) avant de le comparer à la loi
+    du khi carré à pool - 1 degrés de liberté (Joe, 1993 ; Genest et coll., 2002 — à valider).
+    Sans cette correction, la p-valeur est trop grande et le test trop indulgent."""
     counts = Counter(n for d in draws for n in d)
-    total = len(draws) * PICK
-    expected = total / POOL
-    stat = sum((counts.get(n, 0) - expected) ** 2 / expected for n in range(1, POOL + 1))
-    return {"chi2": stat, "dof": POOL - 1, "p_value": chi2_pvalue(stat, POOL - 1)}
+    expected = len(draws) * pick / pool
+    raw = sum((counts.get(n, 0) - expected) ** 2 / expected for n in range(1, pool + 1))
+    stat = raw * (pool - 1) / (pool - pick)
+    return {"chi2": stat, "chi2_brut": raw, "dof": pool - 1, "p_value": chi2_pvalue(stat, pool - 1)}
+
+
+def uniformity_test(draws):
+    return uniformity(draws, POOL, PICK)
 
 
 def binom_sf(k, n, p):
