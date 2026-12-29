@@ -15,14 +15,18 @@ Il fournit :
 ```bash
 cd loto-prediction
 export PYTHONPATH=src
-python3 -m unittest discover -s tests          # 14 tests
+python3 -m unittest discover -s tests          # 25 tests
 python3 -m loto.cli --simulate 3000            # contrôle négatif : loterie honnête
 python3 -m loto.cli --simulate-biased 3000     # contrôle positif : loterie truquée
 python3 -m loto.cli --csv data/tirages.csv     # vrais tirages (format dans src/loto/data.py)
 ```
-Aucune dépendance externe (Python 3 standard), sauf `loto.simuler` et `loto.generateur` qui demandent numpy.
+Aucune dépendance externe (Python 3 standard), sauf `loto.simuler`, `loto.generateur`, `loto.modele` et `loto.portefeuille` qui demandent numpy.
+
+**Pour reprendre le travail : `REPRISE.md`.** Lignes produites pour un tirage donné : dossier `lignes/`.
 
 **Conclusion du projet : `docs/06-rapport-final.md`** — arrêt pour la prédiction, aucun signal dans 1 870 tirages.
+
+**Ce qui se choisit vraiment (jeu par dollar, répartition des lignes, numéros peu joués) : `docs/09-optimisation-chances.md`.**
 
 ## Ce que le banc d'essai a déjà montré (données simulées)
 | Scénario | Résultat |
@@ -41,12 +45,16 @@ Le contrôle positif prouve que l'outil **sait** voir un signal quand il existe.
 ## Premier résultat sur les vrais tirages
 | Test | Résultat |
 |---|---|
-| Uniformité des 49 numéros (khi carré) | 41,7 pour 48 ddl, p = 0,73 → compatible avec le hasard |
+| Uniformité des 49 numéros (khi carré corrigé, 1 877 tirages) | 46,1 pour 48 ddl, p = 0,55 → compatible avec le hasard |
 | 5 stratégies, walk-forward, p corrigé (Bonferroni) | aucune ne bat le hasard (p corrigé ≥ 0,97) |
-| Avant / depuis 2019-05-14 | khi carré p = 0,92 / 0,98 → aucun biais détectable dans l'une ou l'autre période |
+| Avant / depuis 2019-05-14 | khi carré corrigé p = 0,82 / 0,96 → aucun biais détectable dans l'une ou l'autre période |
 | Indépendance entre tirages (21 tests, `docs/04`) | aucun ne passe le seuil après correction (plus petit p corrigé : 0,10) |
 
 | Qualité du générateur (45 tests, `docs/08`) | aucun défaut établi ; une anomalie (p corrigé 0,03) non reproduite sur le Lotto Max (p = 0,19) |
-| Popularité des numéros (`docs/05`) | prédit le montant des lots 4/6 et 5/6 (106 $ contre 63 $ au 4/6), pas les numéros gagnants |
+| Popularité des numéros (`docs/05`, `docs/09`) | prédit le montant des lots 4/6 et 5/6 (105 $ contre 61 $ au 4/6), pas les numéros gagnants |
+| Lotto Max, 722 tirages à 50 numéros (`docs/09`) | khi carré corrigé p = 0,87 ; aucune stratégie ne bat le hasard |
+| Répartition des lignes (`docs/09`) | 16 lignes bien réparties au Lotto Max : au moins un lot dans 56,7 % des tirages, contre 50,4 % au hasard ; chance du gros lot inchangée |
+
+Correction (2026-12-28) : les valeurs de khi carré publiées avant cette date (41,7 et p = 0,73 ; p = 0,92 / 0,98) étaient calculées sans tenir compte du tirage sans remise, ce qui rendait le test trop indulgent. Le test est corrigé dans `stats.uniformity` ; la conclusion ne change pas.
 
 Lecture : **aucun signal prédictif** n'apparaît. C'est le résultat attendu pour une loterie honnête.

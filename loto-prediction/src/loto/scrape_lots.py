@@ -1,9 +1,10 @@
 """Récupère, pour les tirages récents, le nombre de gagnants et le lot par catégorie
 (LotteryGuru, source tierce ; 1 requête / seconde).
 
-    python -m loto.scrape_lots --pages 21 --out data/lots.csv
+    python -m loto.scrape_lots --pages 21 --out data/lots.csv     (fusionne avec le fichier existant)
 """
 import argparse
+import os
 import csv
 import datetime as dt
 import re
@@ -24,6 +25,25 @@ def text_of(html):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t))
 
 
+def merge_write(path, header, rows):
+    """Écrit rows (date -> ligne) dans path en gardant les tirages déjà présents : une mise à jour
+    de quelques pages n'efface donc pas l'historique. Rend (nombre total, nombre de nouveaux)."""
+    old = {}
+    if os.path.exists(path):
+        with open(path, newline="", encoding="utf-8") as f:
+            r = csv.reader(f)
+            if next(r, None) == header:
+                old = {row[0]: row for row in r if row}
+    nouveaux = sum(d not in old for d in rows)
+    old.update({d: [str(x) for x in v] for d, v in rows.items()})
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(header)
+        for d in sorted(old):
+            w.writerow(old[d])
+    return len(old), nouveaux
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pages", type=int, default=21)
@@ -40,12 +60,8 @@ def main():
             rows[date] = [date, *sorted(nums[:6]), nums[6], *vals]
         print("page", p, len(rows), flush=True)
         time.sleep(1)
-    with open(a.out, "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(["date", "n1", "n2", "n3", "n4", "n5", "n6", "bonus", *COLS])
-        for d in sorted(rows):
-            w.writerow(rows[d])
-    print(len(rows), "tirages écrits dans", a.out)
+    total, nouveaux = merge_write(a.out, ["date", "n1", "n2", "n3", "n4", "n5", "n6", "bonus", *COLS], rows)
+    print(f"{total} tirages dans {a.out} ({nouveaux} nouveaux)")
 
 
 if __name__ == "__main__":

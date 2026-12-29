@@ -1,7 +1,7 @@
 """Récupère, pour les tirages récents du Lotto Max, le nombre de gagnants et le lot par
 catégorie (LotteryGuru, source tierce ; 1 requête / seconde).
 
-    python -m loto.scrape_lots_max --pages 21 --out data/lottomax_lots.csv
+    python -m loto.scrape_lots_max --pages 21 --out data/lottomax_lots.csv     (fusionne avec le fichier existant)
 """
 import argparse
 import csv
@@ -10,7 +10,7 @@ import re
 import time
 import urllib.request
 
-from .scrape_lots import text_of
+from .scrape_lots import merge_write, text_of
 
 URL = "https://lotteryguru.com/canada-lottery-results/ca-lotto-max/ca-lotto-max-results-history?page={}"
 TIERS = ["7", r"6 \+ 1", "6", r"5 \+ 1", "5", r"4 \+ 1", "4", r"3 \+ 1", "3"]
@@ -38,12 +38,9 @@ def main():
             rows[date] = [date, *sorted(nums[:7]), nums[7], *vals]
         print("page", p, len(rows), flush=True)
         time.sleep(1)
-    with open(a.out, "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(["date", *[f"n{i}" for i in range(1, 8)], "bonus", "gros_lot", *COLS])
-        for d in sorted(rows):
-            w.writerow(rows[d])
-    print(len(rows), "tirages écrits dans", a.out)
+    header = ["date", *[f"n{i}" for i in range(1, 8)], "bonus", "gros_lot", *COLS]
+    total, nouveaux = merge_write(a.out, header, rows)
+    print(f"{total} tirages dans {a.out} ({nouveaux} nouveaux)")
 
 
 if __name__ == "__main__":

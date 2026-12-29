@@ -14,7 +14,7 @@ Logique (aucune boîte noire)
      `build_block`. On peut s'arrêter après n'importe quel bloc : ce qui précède reste bien réparti.
   3. À répartition égale, le bloc prend les numéros les moins joués par les autres joueurs
      (`data/popularite_v2_*.csv`) ; la répartition des numéros entre les lignes est tirée au hasard,
-     en évitant les numéros consécutifs (motifs que d'autres joueurs choisissent).
+     en écartant seulement les motifs réguliers (`regular`).
   4. Mesure : simulation de tirages honnêtes (`evaluate`).
 
     python -m loto.portefeuille --jeu max --lignes 16
@@ -98,20 +98,28 @@ def _mask(line):
     return m
 
 
-def build_block(b, pick, pool, use, prev, key, rng, iters=6000, restarts=4):
+def regular(line):
+    """Compte les motifs réguliers que des joueurs choisissent exprès : trois numéros qui se
+    suivent, ou quatre numéros à écart constant (4, 8, 12, 16...). Une paire de numéros voisins
+    n'est PAS comptée : elle est fréquente dans une ligne tirée au hasard."""
+    s = set(line)
+    runs = sum(1 for n in s if n + 1 in s and n + 2 in s)
+    prog = sum(1 for n in s for d in range(2, 18) if all(n + k * d in s for k in (1, 2, 3)))
+    return runs + prog
+
+
+def build_block(b, pick, pool, use, prev, key, rng, iters=20000, restarts=5):
     """Construit b lignes sans numéro commun entre elles. Coût à minimiser, par ordre de priorité :
       1. numéros communs en trop avec une ligne précédente (au-delà d'un seul) ;
       2. usage antérieur des numéros choisis (on prend les moins utilisés) ;
       3. popularité des numéros choisis (on prend les moins joués) ;
-      4. numéros qui se suivent (écart de 1, ou de 2 à demi-poids) dans une même ligne.
+      4. motifs réguliers dans une ligne (`regular`).
     Recherche locale : échanges entre deux lignes, ou remplacement par un numéro hors du bloc ;
     un mouvement est gardé s'il ne dégrade pas le coût (les mouvements neutres mélangent)."""
     def cost(l):
         m = _mask(l)
         c1 = sum(max(0, bin(m & p).count("1") - 1) for p in prev)
-        srt = sorted(l)
-        c4 = sum(1.0 if y - x == 1 else 0.5 if y - x == 2 else 0.0 for x, y in zip(srt, srt[1:]))
-        return 1e6 * c1 + 1e3 * sum(use[n] for n in l) + sum(key[n] for n in l) + 0.01 * c4
+        return 1e6 * c1 + 1e3 * sum(use[n] for n in l) + sum(key[n] for n in l) + 0.01 * regular(l)
 
     start = sorted(range(1, pool + 1), key=lambda n: (use[n], key[n]))[:b * pick]
     best = None

@@ -11,6 +11,7 @@
 | 6 | Optimiseur « faible partage » (niveau C) | `docs/05-faible-partage.md`, `popularite.py`, `generer.py` | Validation hors échantillon | **Fait** : ≈ +5 cents par ligne, rien de prouvé pour le gros lot |
 | 7 | Tests de qualité du générateur (niveau B) | `docs/08-tests-generateur.md`, `docs/07` (pré-enregistrement), `generateur.py` | 45 tests + 1 réplication | **Fait** : aucun défaut établi ; une anomalie non reproduite |
 | 8 | Conclusion | `docs/06-rapport-final.md` | Critères d'arrêt de `docs/01` appliqués | **Fait** : arrêt pour la prédiction |
+| 9 | Ce qui se choisit vraiment : jeu par dollar, répartition des lignes, numéros peu joués | `docs/09-optimisation-chances.md`, `modele.py`, `portefeuille.py`, `comparaison.py`, `lottomax.py`, `lignes/` | Règles vérifiées à la source officielle ; calculs identiques au tableau officiel ; simulation contrôlée | **Fait** : chance du gros lot inchangée ; « au moins un lot » plus fréquent avec des lignes réparties |
 
 ## Règles de discipline (anti auto-illusion)
 1. **Découpage temporel strict** : les 70 % anciens servent à concevoir, les 30 % récents ne servent qu'**une fois**, à la fin.

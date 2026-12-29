@@ -22,6 +22,8 @@ Non, d'après toutes les vérifications faites. Rien dans 1 870 tirages ne disti
 | 4 | Un tirage dépend-il des précédents ? | 21 tests, 5 000 simulations chacun | Non : plus petit p corrigé = 0,10 | `docs/04` |
 | 5 | Apprendre sur des tirages simulés aide-t-il ? | 5 millions d'apprentissage, 5 millions de test | Non : 0,7350 contre 0,7347 | `simuler.py` |
 
+Correction du 2026-12-28 : les lignes 1 et 2 utilisaient un khi carré non corrigé pour le tirage sans remise (test trop indulgent). Valeurs corrigées sur 1 877 tirages : 46,1 pour 48 ddl, p = 0,55 ; avant / depuis le 2019-05-14 : p = 0,82 / 0,96. La réponse reste « oui ». Détail : `docs/09-optimisation-chances.md`, section 6.1.
+
 Les outils de mesure ont été validés sur des loteries truquées simulées : un biais de fréquence est détecté (z = 9,4), et une mémoire de +20 % d'un tirage au suivant est détectée 20 fois sur 20. Leur silence sur les vrais tirages a donc du poids.
 
 ## Ce qui est mesurable : le montant, pas les numéros
