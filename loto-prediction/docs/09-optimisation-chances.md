@@ -290,7 +290,7 @@ change ces chances ; le choix des numéros ne les change pas.
 | Objectif | Par participation (6 $) | Avec 4 participations (24 $) | Avec 10 000 $ de mises | Mise pour 1 chance sur 100 |
 |---|---|---|---|---|
 | Au moins 10 000 $ | 1 sur 288 329 | 1 sur 72 083 | 1 sur 174 | 17 386 $ |
-| Au moins 1 M$ | 1 sur 1 760 323 | 1 sur 440 081 | 1 sur 1 057 | 106 124 $ |
+| Au moins 1 M$ | 1 sur 1 760 323 | 1 sur 440 081 | 1 sur 1 057 | 106 123 $ |
 | Au moins 10 M$ (gros lot seulement) | 1 sur 33 446 140 | 1 sur 8 361 535 | 1 sur 20 076 | 2 006 768 $ |
 
 Formule : avec n lignes différentes, chance = 1 − (1 − n / 133 784 560)^k, où k est le nombre de
@@ -303,6 +303,29 @@ Autres jeux, pour « au moins 10 000 $ », par dollar misé : Lotto Max du 29 d�
 2,1 millions ; Lotto 6/49 du 30 décembre 1 sur 4,0 à 4,5 millions. Pour « au moins 10 M$ », seul
 le gros lot du Lotto Max compte ; la Boule d'or à 18 M$ donne environ 1 chance sur 130 millions
 par participation (hypothèses de la section 3).
+
+### Gagner « n'importe quel montant »
+
+Lignes de `lignes/2026-12-29-lotto-max.md`, prises dans l'ordre. Les trois premières rangées
+viennent de la simulation (2 000 000 de tirages) ; les suivantes du calcul 1 − (1 − p)^lignes.
+
+| Résultat | 1 participation (6 $) | 3 participations (18 $) | 4 participations (24 $) | 10 participations (60 $) |
+|---|---|---|---|---|
+| Au moins un lot (le plus souvent une participation gratuite) | 16,9 % | 45,4 % | 56,7 % | 91,7 % |
+| Au moins 20 $ en argent | 2,9 % | 8,7 % | 11,6 % | 27,8 % |
+| **Plus d'argent gagné que misé** | 2,9 % | 8,7 % | 0,8 % | 0,7 % |
+| Environ 100 $ ou plus (5/7 ou mieux) | 1 sur 1 577 | 1 sur 526 | 1 sur 395 | 1 sur 158 |
+| Environ 1 000 $ ou plus (5/7+C ou mieux) | 1 sur 24 794 | 1 sur 8 265 | 1 sur 6 199 | 1 sur 2 480 |
+| 10 000 $ ou plus | 1 sur 288 329 | 1 sur 96 110 | 1 sur 72 083 | 1 sur 28 833 |
+
+Lecture de la rangée « plus d'argent gagné que misé » (`portefeuille.net_gain`) : le petit lot
+en argent est de 20 $. Il dépasse la mise jusqu'à 3 participations (18 $), avec un gain net de
+14 $, 8 $ puis 2 $. À partir de 4 participations (24 $), un seul lot de 20 $ ne couvre plus la
+mise : il en faut deux, ou un lot plus gros, et la chance tombe sous 1,5 %. Simplifications : lots
+variables pris à leur moyenne officielle ; participations gratuites comptées pour 0 $.
+
+Même calcul au Lotto 6/49 (lignes du 30 décembre) : 1 ligne 3,1 % ; 2 lignes 3,7 % ; 3 lignes
+5,6 % ; 4 lignes et plus, moins de 1 %.
 
 Ce qui revient le plus couramment : les petits lots (4/7, 3/7+C, 4/7+C, 5/7) rapportent 0,67 $ par
 participation de 6 $, plus une participation gratuite sur 7,0 (chiffres de la page officielle).

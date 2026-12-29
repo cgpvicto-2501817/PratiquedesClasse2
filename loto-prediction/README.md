@@ -15,7 +15,7 @@ Il fournit :
 ```bash
 cd loto-prediction
 export PYTHONPATH=src
-python3 -m unittest discover -s tests          # 25 tests
+python3 -m unittest discover -s tests          # 26 tests
 python3 -m loto.cli --simulate 3000            # contrôle négatif : loterie honnête
 python3 -m loto.cli --simulate-biased 3000     # contrôle positif : loterie truquée
 python3 -m loto.cli --csv data/tirages.csv     # vrais tirages (format dans src/loto/data.py)

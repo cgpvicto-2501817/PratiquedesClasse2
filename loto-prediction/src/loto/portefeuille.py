@@ -91,6 +91,43 @@ def evaluate(lines, pool, pick, seuil, n=2_000_000, seed=1, chunk=250_000):
     return any_ / n, cash / n, count / n / len(lines)
 
 
+# Lots en argent par (bons numéros, complémentaire) : lots fixes et lots moyens de la page officielle
+# « Explications des jeux » de Loto-Québec (2026-12-28). Les participations gratuites valent 0 ici.
+LOTS = {
+    "max": {(3, True): 20, (4, False): 20, (4, True): 53, (5, False): 105, (5, True): 1041,
+            (6, False): 4683, (6, True): 206034, (7, False): 9e7},
+    "649": {(2, True): 5, (3, False): 10, (3, True): 10, (4, False): 78, (4, True): 78,
+            (5, False): 1042, (5, True): 104177, (6, False): 5e6},
+}
+PRIX_LIGNE = {"max": 1.5, "649": 3.0}   # 6 $ pour 4 lignes ; 3 $ la ligne
+
+
+def net_gain(lines, jeu, n=2_000_000, seed=2, chunk=250_000):
+    """Pour chaque préfixe des lignes : P(l'argent gagné au tirage principal dépasse la mise).
+    Simplifications : lots variables pris à leur moyenne officielle ; participations gratuites,
+    Maxplus, Maxmillions et Boule d'or non comptés (leur effet sur cette probabilité est infime)."""
+    cfg = JEUX[jeu]
+    pick, pool = cfg["pick"], cfg["pool"]
+    rng = np.random.default_rng(seed)
+    L = np.zeros((len(lines), pool), dtype=np.float32)
+    for i, l in enumerate(lines):
+        L[i, [x - 1 for x in l]] = 1
+    mise = PRIX_LIGNE[jeu] * np.arange(1, len(lines) + 1)
+    wins = np.zeros(len(lines))
+    done = 0
+    while done < n:
+        m = min(chunk, n - done)
+        X, bonus = sample(rng, m, pool, pick)
+        M = np.rint(X @ L.T).astype(np.int8)
+        hasb = L[:, bonus].T > 0.5
+        gain = np.zeros(M.shape)
+        for (k, b), v in LOTS[jeu].items():
+            gain[(M == k) & (hasb == b)] = v
+        wins += (np.cumsum(gain, axis=1) > mise).sum(axis=0)
+        done += m
+    return wins / n
+
+
 def _mask(line):
     m = 0
     for n in line:
@@ -248,10 +285,11 @@ def main():
         if a.jeu == "max" and i % bloc == 0:
             print(f"Participation {i // bloc + 1}")
         print("  " + " ".join(f"{n:02d}" for n in l) + f"   popularité {sum(pop[n] for n in l):+.2f}")
-    print(f"{'lignes':>6} {'au moins un lot':>16} {'(au hasard)':>12} {'lot en argent':>14} {'gros lot : 1 sur':>18}")
+    net = net_gain(lines, a.jeu)
+    print(f"{'lignes':>6} {'au moins un lot':>16} {'(au hasard)':>12} {'lot en argent':>14} {'argent > mise':>14} {'gros lot : 1 sur':>18}")
     for k in range(1, len(lines) + 1):
         if k % bloc == 0 or k == len(lines) or a.jeu == "649":
-            print(f"{k:>6} {p_any[k - 1]:>15.1%} {1 - (1 - p1) ** k:>12.1%} {p_cash[k - 1]:>14.1%} {C / k:>18,.0f}".replace(",", " "))
+            print(f"{k:>6} {p_any[k - 1]:>15.1%} {1 - (1 - p1) ** k:>12.1%} {p_cash[k - 1]:>14.1%} {net[k - 1]:>14.1%} {C / k:>18,.0f}".replace(",", " "))
 
 
 if __name__ == "__main__":

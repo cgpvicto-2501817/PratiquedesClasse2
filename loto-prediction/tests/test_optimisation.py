@@ -89,6 +89,16 @@ class TestRepartition(unittest.TestCase):
         self.assertAlmostEqual(p_any[1], 2 * p - portefeuille.p_both(0, 7, 52, 3), delta=0.002)
         self.assertLess(p_cash[1], p_any[1])
 
+    def test_argent_superieur_a_la_mise(self):
+        # Une ligne du 6/49 à 3 $ : tout lot en argent (5 $ ou plus) dépasse la mise.
+        t = comparaison.tiers(49, 6)
+        exact = t[(2, True)] + sum(v for (k, _), v in t.items() if k >= 3)
+        self.assertAlmostEqual(portefeuille.net_gain([[1, 2, 3, 4, 5, 6]], "649", n=400_000)[0], exact, delta=0.001)
+        # Quatre lignes du Lotto Max à 6 $ : tout lot en argent (20 $ ou plus) dépasse la mise.
+        lines = [list(range(1 + 7 * i, 8 + 7 * i)) for i in range(4)]
+        _, p_cash, _ = portefeuille.evaluate(lines, 52, 7, 3, n=400_000, seed=2)
+        self.assertAlmostEqual(portefeuille.net_gain(lines, "max", n=400_000)[3], p_cash[3], delta=0.001)
+
     def test_motifs_reguliers(self):
         self.assertEqual(portefeuille.regular([4, 8, 12, 16, 30, 41, 50]), 1)    # écart constant
         self.assertEqual(portefeuille.regular([10, 11, 12, 30, 41, 45, 50]), 1)  # trois numéros qui se suivent
