@@ -8,6 +8,7 @@ Tout est sur la branche `claude/lottery-strategy-analysis-angk52` du dépôt
 |---|---|
 | Les lignes du Lotto Max du mardi 29 décembre 2026 (10 participations de 4 lignes, dans l'ordre) | `lignes/2026-12-29-lotto-max.md` |
 | Les lignes du Lotto 6/49 du mercredi 30 décembre 2026 (8 lignes, dans l'ordre) | `lignes/2026-12-30-lotto-649.md` |
+| Les lignes du Lotto 6/49 du samedi 2 janvier 2027 (8 lignes, dans l'ordre) | `lignes/2027-01-02-lotto-649.md` |
 | Toute l'analyse de cette étape : règles officielles, comparaison par dollar, répartition, numéros peu joués, hypothèses testées, limites | `docs/09-optimisation-chances.md` |
 | Conclusion générale du projet (prédiction : arrêt) | `docs/06-rapport-final.md` |
 | Vue d'ensemble et résultats | `README.md` |
@@ -29,7 +30,7 @@ Tout est sur la branche `claude/lottery-strategy-analysis-angk52` du dépôt
 - La saisie des numéros dans l'application (relire chaque ligne avant « Acheter »).
 - Hypothèses de ventes et nombre de boules de la Boule d'or (`docs/09`, section 3).
 - Fonctionnement de l'option « Québec Max » dans l'application ; l'« Extra » n'a pas été analysé.
-- Les lignes du 6/49 du samedi 2 janvier 2027 n'ont pas été refaites avec la nouvelle méthode.
+- Les lignes du 6/49 du samedi 2 janvier 2027 (`lignes/2027-01-02-lotto-649.md`) utilisent la popularité au 2026-12-26 ; à recalculer après le tirage du 30 décembre si on veut des données à jour.
 
 ## 4. Refaire les calculs sur un PC
 ```bash
@@ -59,7 +60,7 @@ python -m loto.scrape_lots_max --pages 2   # lots du Lotto Max
   l'organisation).
 
 ## 6. Suites possibles (non faites)
-- Refaire les lignes du 2 janvier 2027 et comparer les lignes du 29 et du 30 décembre aux résultats.
+- Comparer les lignes du 29 décembre, du 30 décembre et du 2 janvier aux résultats des tirages.
 - Contrôle positif du modèle de popularité (ventes simulées avec popularités connues).
 - Réplication pré-enregistrée de la piste « fréquences trop égales depuis 2019 » sur un autre jeu
   à générateur électronique (Québec 49, Québec Max, Grande Vie).
